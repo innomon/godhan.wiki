@@ -1,6 +1,7 @@
 See Section 4, page  51, UNIFIED PAYMENT INTERFACE – VERSION 1.0
 
-.Message Types
+=== Message Types
+
 * Ack
 * ReqPay
 * RespPay
@@ -8,3 +9,50 @@ See Section 4, page  51, UNIFIED PAYMENT INTERFACE – VERSION 1.0
 * RespAuthDetails
 
 NPCI implements this API by mapping the payloads into ISO8583 0200/210, payment request/response, messages and passing it through the existing the NPCI infrastructure.
+
+== Message Structure for `ReqPay`
+* Head
+** Version
+** Timestamp
+** Origin Id
+** Message Id
+* Meta
+*** sequence of Tuple (Tag,Value)
+* Transaction
+** Id
+** Note
+** Timestamp
+** Type
+* Payer
+** Address Token (like email/mobile+MMID/AADHAR ID/account+IFSC)
+** Name
+** Sequence Number 
+** Type
+** Info
+*** Identity
+**** Type
+**** Verified Name
+**** ID
+** Device
+*** Multiple Tuple (Tag,Value)
+** Account
+*** Address Type
+*** Details, sequence of Tupple (Name, Value)
+** Credentials
+*** sequence of Credential
+**** Type
+**** Subtype
+**** Data
+** Amount
+*** Value
+*** Currency
+* Payees
+** sequence of Payee
+*** Address Token (like email/mobile+MMID/AADHAR ID/account+IFSC)
+*** Name
+*** Sequence Number 
+*** Type
+** Amount
+*** Value
+*** Currency
+ 
