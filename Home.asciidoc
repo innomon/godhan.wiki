@@ -1,5 +1,14 @@
 = Go Dhan: UPI API router implementation in Go language
 
+http://www.npci.org.in/UPI_Documents.aspx[UPI] API, was announced on Feb 2015, and was launched by npci.org.in[NPCI] around April 2016.
+
+UPI API specifies message transport as XML over HTTPS. The API calls are asynchronous. Each call to the server results in a acknowledge result, and the client should check back of the message delivery status. 
+
+The Request, Response are paired through a common transaction ID set by the originating point.
+
+Our router implementation simply, parses the XML payload and routes the message based on payload routing rule to the backend service provider.
+
+Our choice of backend messaging is Google's Protocol Buffer. Our UPI API implementation will use Bidirectional http://www.grpc.io/docs/tutorials/basic/go.html#bidirectional-streaming-rpc[streaming RPC].
 
 == UPI Messages Overview
 
@@ -12,3 +21,4 @@ See Section 4, page  51, UNIFIED PAYMENT INTERFACE – VERSION 1.0
 * ReqAuthDetails
 * RespAuthDetails
 
+NPCI implements this API by mapping the payloads into ISO8583 0200/210, payment request/response, messages and passing it through the existing the NPCI infrastructure.
