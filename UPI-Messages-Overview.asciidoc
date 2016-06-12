@@ -55,4 +55,79 @@ NPCI implements this API by mapping the payloads into ISO8583 0200/210, payment 
 ** Amount
 *** Value
 *** Currency
+
+== Message Structure for `ReqAuthDetails`
+* Head
+** Version
+** Timestamp
+** Origin Id
+** Message Id
+* Transaction
+** Id
+** Note
+** Timestamp
+** Type
+** Riskscore
+*** sequence of Score Triple(provider, type, value)
+* Payer
+** Address Token (like email/mobile+MMID/AADHAR ID/account+IFSC)
+** Name
+** Sequence Number 
+** Type
+** Info
+*** Identity
+**** Type
+**** Verified Name
+**** ID
+* Payees
+** sequence of Payee
+*** Address Token (like email/mobile+MMID/AADHAR ID/account+IFSC)
+*** Name
+*** Sequence Number 
+*** Type
+** Amount
+*** Value
+*** Currency
+
+== Message Structure for `RespAuthDetails`
+* Head
+** Version
+** Timestamp
+** Origin Id
+** Message Id
+* Response
+** Request Message Id
+** Result
+* Payees
+** sequence of Payee
+*** Address Token (like email/mobile+MMID/AADHAR ID/account+IFSC)
+*** Name
+*** Sequence Number 
+*** Type
+** Amount
+*** Value
+*** Currency
+
+== Message Structure for `RespPay`
+* Head
+** Version
+** Timestamp
+** Origin Id
+** Message Id
+* Transaction
+** Id
+** Note
+** Timestamp
+** Type
+* Response
+** Request Message Id
+** Result
+** Approval Number
+** sequence of Txn References
+*** Type
+*** Sequence Number
+*** Payment Address (Tokenized Account number)
+*** Settlement Amount
+*** Approval Number
+
  
