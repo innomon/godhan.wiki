@@ -10,15 +10,3 @@ Our router implementation simply, parses the XML payload and routes the message 
 
 Our choice of backend messaging is Google's Protocol Buffer. Our UPI API implementation will use Bidirectional http://www.grpc.io/docs/tutorials/basic/go.html#bidirectional-streaming-rpc[streaming RPC].
 
-== UPI Messages Overview
-
-See Section 4, page  51, UNIFIED PAYMENT INTERFACE – VERSION 1.0
-
-.Message Types
-* Ack
-* ReqPay
-* RespPay
-* ReqAuthDetails
-* RespAuthDetails
-
-NPCI implements this API by mapping the payloads into ISO8583 0200/210, payment request/response, messages and passing it through the existing the NPCI infrastructure.
